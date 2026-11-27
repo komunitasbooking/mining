@@ -4,21 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Arena Mining</title>
-    
+
     <!-- Memanggil File Manifest Resmi -->
     <link rel="manifest" href="manifest.json">
 
     <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #ffffff; }
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #000000; }
         iframe { border: none; width: 100%; height: 100%; }
     </style>
 </head>
 <body>
 
-    <!-- URL Aplikasi GAS Anda -->
-    <iframe src="https://script.google.com/macros/s/AKfycbziQg5xCZz0zjmtv8AZp--539_3QcN5n11hOxG2I-2FZRuyuqC_dX440wKy1F5FKKVl2g/exec"></iframe>
+    <!-- src diisi lewat script agar ?tkn= ikut diteruskan -->
+    <iframe id="miningFrame"></iframe>
 
     <script>
+        // Teruskan query string (contoh: ?tkn=xxxx) dari wrapper ke GAS Mining
+        const baseUrl = "https://script.google.com/macros/s/AKfycbziQg5xCZz0zjmtv8AZp--539_3QcN5n11hOxG2I-2FZRuyuqC_dX440wKy1F5FKKVl2g/exec";
+        document.getElementById("miningFrame").src = baseUrl + window.location.search;
+
         // Mendaftarkan File Service Worker Resmi
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js')
